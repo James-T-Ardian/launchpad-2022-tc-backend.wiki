@@ -4,7 +4,7 @@ Before I start creating the API endpoints to fulfill the basic functionality as 
 * There is an authentication function in the server that runs at the start of each request to the server which, if the customer making the request is successfully authenticated, will attach an encrypted customer ID to the request. This assumption will also free me from explaining where customer IDs come from when I decide to use it as part of an API endpoint's input. 
 * If an API endpoint accepts and stores user data in a database somewhere, I do not need to describe the cleanup of said data when it becomes outdated since it is outside the scope of the basic functionality described in the TC.
 
-Now that the general assumptions are out of the way, I will start specifying the API endpoints necessary to fulfill the basic requirements: 
+Now that the general assumptions are out of the way, I will start specifying the API endpoints needed. The endpoints will be grouped under the basic functionality they fulfill: 
 
 1. "Must allow any customer to order a pizza from a set menu"
 
