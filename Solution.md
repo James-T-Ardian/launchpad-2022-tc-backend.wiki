@@ -12,7 +12,13 @@ Now that the assumptions are out of the way, I will describe the endpoints neede
 
 3. `GET /orders/{customerID}/{orderID}`
 
-4. 
+4. `POST /orders/{customerID}
+
+5. `PUT /orders/{customerID}/{orderID}`
+
+6. `GET /receipts/{customerID}/{orderID}`
+
+7. `POST /receipts/customerID`
 
 
 
