@@ -7,8 +7,8 @@ Before I start creating the API to fulfill the basic functionality as describe i
 Now that the general assumptions are out of the way, I will start creating the API. The API endpoints will be grouped under the basic functionality they fulfill: 
 
 1. "Must allow any customer to order a pizza from a set menu"
-
-`GET /restaurant/menu`
+2. "Track the order status of the pizza"
+3. "Be able to see a receipt for their order for up to one year"
 
 
 
