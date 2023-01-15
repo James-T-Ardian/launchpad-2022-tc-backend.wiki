@@ -6,19 +6,26 @@ Before I describe to you the API I have in mind, there are a couple of assumptio
 
 Now that the assumptions are out of the way, I will describe the endpoints needed to fulfill the basic requirements of the TC:
 
-1. `GET /menu`
+`GET /menu`
 
-2. `POST /menu/{menuItemID}`
+This API endpoint will return the set menu of Launch-Pizza restaurant
 
-3. `GET /orders/{customerID}/{orderID}`
+Example input: 
 
-4. `POST /orders/{customerID}
+`{
+}`
 
-5. `PUT /orders/{customerID}/{orderID}`
+`POST /menu/{menuItemID}`
 
-6. `GET /receipts/{customerID}/{orderID}`
+`GET /orders/{customerID}/{orderID}`
 
-7. `POST /receipts/customerID`
+`POST /orders/{customerID}`
+
+`PUT /orders/{customerID}/{orderID}`
+
+`GET /receipts/{customerID}/{orderID}`
+
+`POST /receipts/customerID`
 
 
 
