@@ -1,7 +1,7 @@
 Welcome to my submission for the launchpad 2023 technical challenge backend edition! 
 
 Before I start creating the API endpoints to fulfill the basic functionality as describe in the TC docs (https://docs.google.com/document/d/1K7A-u-_9dRi-Yhkkof6Rb-m5vtvje6CkLzfeHnAVCsI/edit), I will make the following general assumptions: 
-* There is an authentication function in the server that runs at the start of each request to the server which, if the customer making the request is successfully authenticated, will attach an encrypted customer ID to the request
+* There is an authentication function in the server that runs at the start of each request to the server which, if the customer making the request is successfully authenticated, will attach an encrypted customer ID to the request. This assumption will explain where customer IDs come from when we use it as input for some of our API endpoints. 
 * If an API endpoint accepts and stores user data in a database somewhere, I do not need to describe the cleanup of said data when it becomes outdated since it is outside the scope of the basic functionality described in the TC
 
 1. "Must allow any customer to order a pizza from a set menu"
