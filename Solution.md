@@ -15,7 +15,7 @@ Description: this API endpoint will return the set menu of Launch-Pizza restaura
 
 Purpose: this endpoint is to be used to obtain the menu of Launch-Pizza to be given to the customer
 
-Example output: 
+Example output request body: 
 ```javascript
 { 
   "menu": [
@@ -45,7 +45,7 @@ The API will return a 404 if:
 
 Purpose: to be used by the controller that handles POST request to /orders endpoint
 
-Example output: 
+Example output request body: 
 ```javascript
 { 
   {
@@ -66,12 +66,12 @@ The API will return a 403 if:
 
 The API will return a 404 if: 
 * the order with `orderID` is nonexistent 
-* the order corresponds to a customer different than the one identified by `unencryptedCustomerID`
+* the order with `orderID` corresponds to a customer different than the one identified by `unencryptedCustomerID`
 * the order's `orderFinishDateUTC` is set (which means the order has been finished) and the current date is more than 1 year in the future compared to current time
 
 Purpose: to either track orders when the order is in progress or as receipts if the the order has finished
 
-Example output: 
+Example output request body: 
 ```javascript
 { 
   "orderID": "393e8989-abc1-12d5-bb67-4266141740123", // string
@@ -87,7 +87,7 @@ Example output:
 
 ### `POST /orders`
 
-Description: this API endpoint is used to add orders for customers identified by `unencryptedCustomerID` (from request object). It requires a request body with `menuItemID` as one of it's fields which will then be used to do a GET request to /menu/{menuItemID} endpoint to get information on the menu item ordered. Afterwards, it will use the menu item information obtained, alongside other information that can be acquired using code (like dates or a unique orderID for example), to construct an object of information about the order (similar to example output of `GET /orders/{orderID}`) which will be stored in a database somewhere.  
+Description: this API endpoint is used to add orders for a customer identified by `unencryptedCustomerID` (from request object). A request body with `menuItemID` as one of it's fields is required. `menuItemID` from the request body will then be used to do a GET request to /menu/{menuItemID} endpoint to get information on the menu item ordered. Afterwards, it will use the menu item information obtained, alongside other information that can be acquired using code (like dates or a unique `orderID` for example), to construct an object of information about the order (similar to example output of a GET request to /orders/{orderID}) which will be stored in a database somewhere.  
 
 The API will return a 400 if:
 * `menuItemID` is missing from request body
@@ -100,24 +100,49 @@ The API will return a 500 if:
 
 Purpose: to allow a customer to place an order
 
-Example input (request body): 
+Example input request body: 
 ```javascript
 { 
   "menuItemID": "123e4567-e89b-12d3-a456-426614174000" // string
 }
 ```
-Example input (request body): 
+Example output request body: 
 ```javascript
 { 
   "message": "order has been successfully created" // string
 }
 ```
 
-### `PUT /orders/{orderID}`
+### `PATCH /orders/{orderID}`
 
+Description: this API endpoint is used to change the information of an order identified by `orderID` (from path) for the customer identified by `unencryptedCustomerID` (from request object). A request body filled with patch operations following [JSON Patch format](https://en.wikipedia.org/wiki/JSON_Patch) is required. Only `orderStatus`, `menuName` and `menuPrice` fields in an order object (see example output of a GET request to /orders/{orderID}) can be changed and no new fields can be added. If `orderStatus` is changed from "ONGOING" to "FINISHED" then `orderFinishDateUTC` will be set automatically to the date when change is made. An order that has the field `orderStatus` with the value "FINISHED" will not be able to be patched. 
 
+The API will return a 400 if:
+* request body does not include patch operation(s) or one of the patch operations is invalid (trying to add a new field, trying to replace a field value to one of a different type, etc.)
 
+The API will return a 403 if:
+* `unencryptedCustomerID` is missing from request object
+* one of the patch operation tries to change fields other than `orderStatus`, `menuName` and `menuPrice
+* order has `orderStatus` field equal to "FINISHED"
 
+The API will return a 404 if: 
+* the order with `orderID` is nonexistent 
+* the order with `orderID` corresponds to a customer different than the one identified by `unencryptedCustomerID`
+
+Example input request body: 
+```javascript
+{ 
+  "operations": [
+    { "op": "replace", "path": "/orderStatus", "value": "FINISHED" }
+  ]
+}
+```
+Example output request body: 
+```javascript
+{ 
+  "message": "order has been successfully patched" // string
+}
+```
 
 
 
