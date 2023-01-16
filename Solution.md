@@ -1,13 +1,13 @@
-## Assumptions 
+# Assumptions 
 * Every request object will have a valid JWT attached to it to identify the customer that is currently using the Launch-Pizza website. **More specifically I will assume that the JWT attached to every request object will contain a valid encrypted** `customerID`. I will not describe the sign-in and sign-up feature as well as the method of encryption used for the `customerID` in the JWT since the TC document does not specify if I have to handle authentication or if an upstream service will handle it. 
 * If an API endpoint involves the storing of a data in some database, I will not specify the method of cleanup of said data if it becomes outdated since doing so is, I assume, outside the scope of the TC challenge. 
 
-## Middlewares 
+# Middlewares 
 There will be generic middlewares in the API that runs at the start of requests that will handle the likes of CORS, etc. But I will not describe them in detail as it will be outside the scope of the TC.
 
 However, there is one custom middleware (custom as in that it will need to be created if we do implement the API in code) the API will need that I deem necessary to describe in this case. This custom middleware will run at the start of every request and it will decrypt the JWT attached to the request and subsequently decrypt the `customerID` attached to the JWT. The unencrypted `customerID` will then be attached to the request object under the name `unencryptedCustomerID`.
 
-## Endpoints to fulfill basic requirements 
+# Endpoints to fulfill basic requirements 
 
 ### `GET /menu`
 
@@ -146,7 +146,7 @@ Example output request body:
 }
 ```
 
-## Error handling
+# Error handling
 If an API returns a 4xx or 5xx error then the example output request body will be:
 ```javascript
 { 
