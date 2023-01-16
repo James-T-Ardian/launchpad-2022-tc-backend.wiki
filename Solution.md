@@ -129,6 +129,8 @@ The API will return a 404 if:
 * the order with `orderID` is nonexistent 
 * the order with `orderID` corresponds to a customer different than the one identified by `unencryptedCustomerID`
 
+Purpose: To change order details before the order is finished or to set an order as officially finished
+
 Example input request body: 
 ```javascript
 { 
