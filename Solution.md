@@ -59,7 +59,7 @@ Example output request body:
 
 ### `GET /orders/{orderID}`
 
-Description: this API endpoint will return the details of an order identified by `orderID` (from path) for the customer identified by `unencryptedCustomerID` (from request object). The data of the status of the order will be obtained from a database somewhere.
+Description: this API endpoint will return the details of an order identified by `orderID` (from path) for the customer identified by `unencryptedCustomerID` (from request object). The data of the order will be obtained from a database somewhere.
 
 The API will return a 403 if:
 * `unencryptedCustomerID` is not in the request object
