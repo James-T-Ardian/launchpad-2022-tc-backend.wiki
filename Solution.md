@@ -9,7 +9,7 @@ However, there is one custom middleware (custom as in that it will need to be cr
 
 ## Endpoints to fulfill basic requirements 
 
-`GET /menu`
+### `GET /menu`
 
 Description: this API endpoint will return the set menu of Launch-Pizza restaurant, presumably stored in a local file in each API server or in a database somewhere.
 
@@ -35,7 +35,7 @@ Example output:
 }
 ```
 
-`GET /menu/{menuItemID}`
+### `GET /menu/{menuItemID}`
 
 Description: this API endpoint will return the information of only the menu item whose id is equal to `menuItemID` (from path).
 
@@ -57,7 +57,7 @@ Example output:
 }
 ```
 
-`GET /orders/{orderID}`
+### `GET /orders/{orderID}`
 
 Description: this API endpoint will return the details of an order identified by `orderID` (from path) for the customer identified by `unencryptedCustomerID` (from request object). The data of the status of the order will be obtained from a database somewhere.
 
@@ -85,9 +85,9 @@ Example output:
 }
 ```
 
-`POST /orders`
+### `POST /orders`
 
-Description: this API endpoint is used to add orders for customers identified by `unencryptedCustomerID` (from request object). It requires a request body with `menuItemID` as one of it's fields which will then be used to do a GET request to /menu/{menuItemID} endpoint to get information on the menu item ordered. Afterwards, it will use the menu information obtained, alongside other information that can be obtained through code (like dates or a unique orderID for example), to construct an object of information about the order which will be stored in a database somewhere.  
+Description: this API endpoint is used to add orders for customers identified by `unencryptedCustomerID` (from request object). It requires a request body with `menuItemID` as one of it's fields which will then be used to do a GET request to /menu/{menuItemID} endpoint to get information on the menu item ordered. Afterwards, it will use the menu item information obtained, alongside other information that can be acquired using code (like dates or a unique orderID for example), to construct an object of information about the order (similar to example output of `GET /orders/{orderID}`) which will be stored in a database somewhere.  
 
 The API will return a 400 if:
 * `menuItemID` is missing from request body
@@ -113,7 +113,7 @@ Example input (request body):
 }
 ```
 
-`PUT /orders/{orderID}`
+### `PUT /orders/{orderID}`
 
 
 
