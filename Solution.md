@@ -43,7 +43,7 @@ The API will return a 404 if:
 
 * the menu item whose id is equal to `menuItemID` is nonexistent
 
-Purpose: to be used by the controller that handles POST request to /orders endpoint
+Purpose: to be used by the controller that handles POST requests to /orders endpoint
 
 Example output request body: 
 ```javascript
