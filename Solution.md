@@ -69,7 +69,7 @@ The API will return a 404 if:
 * the order with `orderID` corresponds to a customer different than the one identified by `unencryptedCustomerID`
 * the order's `orderFinishDateUTC` is set (which means the order has been finished) and the current date is more than 1 year in the future compared to `orderFinishDateUTC`
 
-Purpose: to either track orders when the order is in progress or as receipts if the the order has finished
+Purpose: to either track orders when the order is in progress or to act as receipts if the the order has finished
 
 Example output request body: 
 ```javascript
