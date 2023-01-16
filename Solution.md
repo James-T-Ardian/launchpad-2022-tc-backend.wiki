@@ -122,7 +122,7 @@ The API will return a 400 if:
 
 The API will return a 403 if:
 * `unencryptedCustomerID` is missing from request object
-* one of the patch operation tries to change fields other than `orderStatus`, `menuName` and `menuPrice
+* one of the patch operation tries to change fields other than `orderStatus`, `menuName` and `menuPrice`
 * order has `orderStatus` field equal to "FINISHED"
 
 The API will return a 404 if: 
@@ -135,7 +135,7 @@ Example input request body:
 ```javascript
 { 
   "operations": [
-    { "op": "replace", "path": "/orderStatus", "value": "FINISHED" }
+    { "op": "replace", "path": "/orderStatus", "value": "FINISHED" } \\ see https://en.wikipedia.org/wiki/JSON_Patch
   ]
 }
 ```
@@ -146,6 +146,12 @@ Example output request body:
 }
 ```
 
-
+## Error handling
+If an API returns a 4xx or 5xx error then the example output request body will be:
+```javascript
+{ 
+  "message": "some error message" // string
+}
+```
 
 
